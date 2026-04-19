@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: immobiliare-app
+    runtime: java
+    buildCommand: "./mvnw clean package -DskipTests"
+    startCommand: "java -jar target/immobiliare-0.0.1-SNAPSHOT.jar"
+    envVars:
+      - key: SPRING_DATASOURCE_URL
+        fromDatabase:
+          name: immobiliare-db
+          property: connectionString
+      - key: SPRING_DATASOURCE_USERNAME
+        fromDatabase:
+          name: immobiliare-db
+          property: user
+      - key: SPRING_DATASOURCE_PASSWORD
+        fromDatabase:
+          name: immobiliare-db
+          property: password
+
+databases:
+  - name: immobiliare-db
+    plan: free
